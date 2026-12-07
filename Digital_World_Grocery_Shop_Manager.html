@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b69">
+<title>Digital World - किराना दुकान हिसाब</title>
+<style>
+:root{--navy:#123b69;--blue:#1d5fa7;--bg:#f3f6fa;--ink:#172536;--muted:#64748b;--line:#dce4ee;--green:#13834b;--red:#c0392b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Devanagari",Arial,sans-serif}
+header{background:linear-gradient(120deg,#123b69,#1d5fa7);color:#fff;padding:18px max(16px,calc((100% - 1120px)/2));}
+.brand{font-size:21px;font-weight:800;letter-spacing:.3px}.sub{font-size:12px;opacity:.85;margin-top:3px}
+.wrap{max-width:1120px;margin:auto;padding:16px}
+.nav{display:flex;gap:8px;overflow:auto;padding:4px 0 12px}
+button,.tab{border:0;border-radius:10px;padding:11px 14px;font-weight:650;cursor:pointer;font:inherit}
+.tab{background:#e4ebf4;color:#24415f;white-space:nowrap}.tab.active{background:var(--navy);color:white}
+.panel{display:none}.panel.active{display:block}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:14px;box-shadow:0 3px 12px #17324d08}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0 16px}
+.stat{background:white;border:1px solid var(--line);border-radius:13px;padding:14px;min-width:0}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:22px;margin-top:5px;overflow-wrap:anywhere}
+h2{font-size:18px;margin:0 0 13px}h3{font-size:15px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-size:13px;font-weight:650;color:#334155;margin-bottom:5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;font:inherit;color:var(--ink);min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid #9cc7f5;border-color:var(--blue)}
+.field{margin-bottom:11px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.primary{background:var(--blue);color:white}.secondary{background:#e8eef6;color:#203b59}.danger{background:#fdebea;color:#a32920}.success{background:#e4f5eb;color:#11683c}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{background:#f6f8fb;color:#475569}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}
+.muted{color:var(--muted);font-size:12px}.right{text-align:right}.pill{padding:3px 8px;border-radius:20px;font-size:11px;background:#edf2f8}
+.empty{text-align:center;color:var(--muted);padding:22px}
+.notice{padding:11px 13px;background:#fff8df;border:1px solid #f1dfa0;border-radius:10px;font-size:12px;line-height:1.6;margin-bottom:14px}
+.search{max-width:340px;margin-bottom:10px}.inline{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.inline .field{flex:1;min-width:150px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.wrap{padding:12px}.stat strong{font-size:19px}}
+@media print{header,.nav,.no-print,button{display:none!important}body{background:#fff}.wrap{max-width:none;padding:0}.panel{display:none!important}#reports{display:block!important}.card{box-shadow:none;border:0;padding:0}.table-wrap{overflow:visible;border:0}table{min-width:0;font-size:10px}th,td{padding:5px;border:1px solid #bbb}}
+</style>
+</head>
+<body>
+<header><div class="brand">DIGITAL WORLD</div><div class="sub">किराना दुकान हिसाब-किताब सॉफ्टवेयर · Offline First</div></header>
+<div class="wrap">
+<div class="notice"><b>महत्वपूर्ण:</b> आपका डेटा इसी ब्राउज़र/डिवाइस में सेव होता है। इंटरनेट के बिना भी काम करेगा। दूसरे डिवाइस पर डेटा अपने-आप सिंक नहीं होगा—उसके लिए बैकअप फाइल ट्रांसफर करें या अलग क्लाउड सर्वर जोड़ें। नियमित बैकअप जरूर लें।</div>
+<div class="nav no-print">
+<button class="tab active" data-tab="home">डैशबोर्ड</button><button class="tab" data-tab="customers">ग्राहक</button><button class="tab" data-tab="ledger">उधार-जमा</button><button class="tab" data-tab="sales">बिक्री</button><button class="tab" data-tab="stock">स्टॉक</button><button class="tab" data-tab="reports">रिपोर्ट / बैकअप</button><button class="tab" data-tab="settings">सेटिंग</button>
+</div>
+
+<section id="home" class="panel active">
+<div class="stats">
+<div class="stat"><small>आज की बिक्री</small><strong id="todaySales">₹0</strong></div>
+<div class="stat"><small>कुल ग्राहक उधार</small><strong id="totalDue">₹0</strong></div>
+<div class="stat"><small>कुल जमा (ग्राहक भुगतान)</small><strong id="totalPaid">₹0</strong></div>
+<div class="stat"><small>स्टॉक आइटम</small><strong id="stockCount">0</strong></div>
+</div>
+<div class="card"><h2>आज का सारांश</h2><div id="homeSummary" class="muted">अभी कोई रिकॉर्ड नहीं है।</div></div>
+<div class="card"><h2>कम स्टॉक वाले सामान</h2><div id="lowStock"></div></div>
+</section>
+
+<section id="customers" class="panel">
+<div class="card"><h2>नया ग्राहक जोड़ें</h2><form id="customerForm"><div class="grid">
+<div class="field"><label>ग्राहक का नाम *</label><input id="cName" required placeholder="जैसे: रमेश कुमार"></div>
+<div class="field"><label>मोबाइल नंबर</label><input id="cPhone" inputmode="numeric" placeholder="मोबाइल नंबर"></div>
+<div class="field"><label>पता</label><input id="cAddress" placeholder="गांव / मोहल्ला"></div>
+<div class="field"><label>शुरुआती बकाया (₹)</label><input id="cOpening" type="number" min="0" step=".01" value="0"></div>
+</div><button class="primary" type="submit">ग्राहक सेव करें</button></form></div>
+<div class="card"><h2>ग्राहक सूची</h2><input class="search" id="customerSearch" placeholder="नाम या मोबाइल से खोजें"><div class="table-wrap"><table><thead><tr><th>नाम</th><th>मोबाइल</th><th>बकाया</th><th>कार्य</th></tr></thead><tbody id="customerRows"></tbody></table></div></div>
+</section>
+
+<section id="ledger" class="panel">
+<div class="card"><h2>ग्राहक का उधार / जमा दर्ज करें</h2><form id="ledgerForm"><div class="grid">
+<div class="field"><label>ग्राहक *</label><select id="lCustomer" required></select></div>
+<div class="field"><label>लेन-देन का प्रकार</label><select id="lType"><option value="due">उधार दिया (बकाया बढ़ेगा)</option><option value="paid">जमा प्राप्त (बकाया घटेगा)</option></select></div>
+<div class="field"><label>रकम (₹) *</label><input id="lAmount" type="number" min=".01" step=".01" required></div>
+<div class="field"><label>तारीख</label><input id="lDate" type="date" required></div>
+<div class="field"><label>विवरण</label><input id="lNote" placeholder="जैसे: चावल, तेल / नकद भुगतान"></div>
+</div><button class="primary">लेन-देन सेव करें</button></form></div>
+<div class="card"><h2>लेन-देन रिकॉर्ड</h2><div class="table-wrap"><table><thead><tr><th>तारीख</th><th>ग्राहक</th><th>प्रकार</th><th>विवरण</th><th>रकम</th><th>कार्य</th></tr></thead><tbody id="ledgerRows"></tbody></table></div></div>
+</section>
+
+<section id="sales" class="panel">
+<div class="card"><h2>रोजाना बिक्री दर्ज करें</h2><form id="saleForm"><div class="grid">
+<div class="field"><label>तारीख</label><input id="sDate" type="date" required></div>
+<div class="field"><label>बिक्री का विवरण *</label><input id="sItem" required placeholder="जैसे: दैनिक किराना बिक्री"></div>
+<div class="field"><label>मात्रा (वैकल्पिक)</label><input id="sQty" type="number" min="0" step=".01" placeholder="जैसे 2"></div>
+<div class="field"><label>कुल बिक्री (₹) *</label><input id="sAmount" type="number" min=".01" step=".01" required></div>
+<div class="field"><label>भुगतान तरीका</label><select id="sMethod"><option>Cash</option><option>UPI</option><option>Card</option><option>उधार</option></select></div>
+<div class="field"><label>ग्राहक (यदि उधार)</label><select id="sCustomer"></select></div>
+</div><button class="primary">बिक्री सेव करें</button></form></div>
+<div class="card"><h2>बिक्री सूची</h2><div class="table-wrap"><table><thead><tr><th>तारीख</th><th>विवरण</th><th>मात्रा</th><th>भुगतान</th><th>रकम</th><th>कार्य</th></tr></thead><tbody id="saleRows"></tbody></table></div></div>
+</section>
+
+<section id="stock" class="panel">
+<div class="card"><h2>स्टॉक में सामान जोड़ें</h2><form id="stockForm"><div class="grid">
+<div class="field"><label>सामान का नाम *</label><input id="pName" required placeholder="जैसे: चावल 25 किलो"></div>
+<div class="field"><label>कोड (वैकल्पिक)</label><input id="pCode" placeholder="SKU / बारकोड"></div>
+<div class="field"><label>मौजूदा मात्रा *</label><input id="pQty" type="number" min="0" step=".01" required></div>
+<div class="field"><label>इकाई</label><select id="pUnit"><option>पीस</option><option>किलो</option><option>ग्राम</option><option>लीटर</option><option>पैकेट</option><option>बोरी</option><option>डिब्बा</option></select></div>
+<div class="field"><label>खरीद मूल्य (₹)</label><input id="pCost" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>बिक्री मूल्य (₹)</label><input id="pPrice" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label>कम स्टॉक अलर्ट मात्रा</label><input id="pMin" type="number" min="0" step=".01" value="5"></div>
+</div><button class="primary">सामान सेव करें</button></form></div>
+<div class="card"><h2>स्टॉक सूची</h2><input class="search" id="stockSearch" placeholder="सामान खोजें"><div class="table-wrap"><table><thead><tr><th>सामान</th><th>मात्रा</th><th>खरीद</th><th>बिक्री</th><th>स्टॉक मूल्य</th><th>कार्य</th></tr></thead><tbody id="stockRows"></tbody></table></div></div>
+</section>
+
+<section id="reports" class="panel">
+<div class="card"><h2>रिपोर्ट तैयार करें</h2><div class="inline no-print">
+<div class="field"><label>शुरुआती तारीख</label><input id="rFrom" type="date"></div><div class="field"><label>अंतिम तारीख</label><input id="rTo" type="date"></div>
+</div><div class="actions no-print"><button class="primary" id="makeReport">रिपोर्ट देखें</button><button class="secondary" id="printReport">PDF / प्रिंट</button><button class="secondary" id="exportExcel">Excel रिपोर्ट (.csv)</button></div><div id="reportOutput" style="margin-top:15px"></div></div>
+<div class="card no-print"><h2>पूरा डेटा बैकअप</h2><p class="muted">सभी ग्राहक, उधार-जमा, बिक्री और स्टॉक का बैकअप JSON फाइल में डाउनलोड करें। जरूरत पड़ने पर इसी फाइल से वापस लोड कर सकते हैं।</p><div class="actions"><button class="success" id="backupBtn">बैकअप डाउनलोड</button><label class="secondary" style="display:inline-block;padding:11px 14px;border-radius:10px;cursor:pointer">बैकअप वापस लोड करें <input id="restoreFile" type="file" accept=".json,application/json" hidden></label></div></div>
+</section>
+
+<section id="settings" class="panel">
+<div class="card"><h2>दुकान की जानकारी</h2><form id="settingsForm"><div class="grid">
+<div class="field"><label>दुकान का नाम</label><input id="shopName" value="Digital World किराना स्टोर"></div>
+<div class="field"><label>मोबाइल नंबर</label><input id="shopPhone" placeholder="दुकान का मोबाइल"></div>
+<div class="field"><label>पता</label><input id="shopAddress" placeholder="दुकान का पता"></div>
+</div><button class="primary">जानकारी सेव करें</button></form></div>
+<div class="card"><h2>डेटा और सुरक्षा</h2><p class="muted">यह ऐप ब्राउज़र के Local Storage में डेटा रखता है। ब्राउज़र का डेटा साफ करने या ऐप हटाने से रिकॉर्ड मिट सकते हैं। हर दिन बैकअप डाउनलोड करें।</p><button class="danger" id="clearAll">सारा डेटा मिटाएँ</button></div>
+</section>
+</div>
+<footer>Digital World · किराना दुकान हिसाब-किताब · स्थानीय रिकॉर्डिंग सुविधा</footer>
+<script>
+const KEY='dw_grocery_manager_v1';
+let db=load();
+function blank(){return {customers:[],ledger:[],sales:[],products:[],settings:{name:'Digital World किराना स्टोर',phone:'',address:''}}}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){return blank()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function today(){return new Date().toISOString().slice(0,10)}
+function money(n){return '₹'+(Number(n)||0).toLocaleString('en-IN',{maximumFractionDigits:2})}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function balance(cid){let c=db.customers.find(x=>x.id===cid);if(!c)return 0;return Number(c.opening||0)+db.ledger.filter(x=>x.customerId===cid).reduce((a,x)=>a+(x.type==='due'?1:-1)*Number(x.amount),0)}
+function customerName(cid){return db.customers.find(c=>c.id===cid)?.name||'—'}
+function setToday(){['lDate','sDate'].forEach(x=>document.getElementById(x).value=today());document.getElementById('rFrom').value=today().slice(0,8)+'01';document.getElementById('rTo').value=today()}
+function tabs(){document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');if(b.dataset.tab==='reports')buildReport()})}
+function render(){
+ document.getElementById('todaySales').textContent=money(db.sales.filter(x=>x.date===today()).reduce((a,x)=>a+Number(x.amount),0));
+ document.getElementById('totalDue').textContent=money(db.customers.reduce((a,c)=>a+Math.max(0,balance(c.id)),0));
+ document.getElementById('totalPaid').textContent=money(db.ledger.filter(x=>x.type==='paid').reduce((a,x)=>a+Number(x.amount),0));
+ document.getElementById('stockCount').textContent=db.products.length;
+ document.getElementById('homeSummary').textContent=`आज ${db.sales.filter(x=>x.date===today()).length} बिक्री रिकॉर्ड · कुल ग्राहक ${db.customers.length} · कुल बिक्री रिकॉर्ड ${db.sales.length}`;
+ let low=db.products.filter(p=>Number(p.qty)<=Number(p.min||0));
+ document.getElementById('lowStock').innerHTML=low.length?low.map(p=>`<div style="padding:7px 0;border-bottom:1px solid #eee">${esc(p.name)} — <b>${p.qty} ${esc(p.unit)}</b></div>`).join(''):'<div class="empty">कोई कम स्टॉक अलर्ट नहीं।</div>';
+ let q=(document.getElementById('customerSearch')?.value||'').toLowerCase();
+ document.getElementById('customerRows').innerHTML=db.customers.filter(c=>(c.name+' '+c.phone).toLowerCase().includes(q)).map(c=>`<tr><td>${esc(c.name)}<div class="muted">${esc(c.address)}</div></td><td>${esc(c.phone)}</td><td>${money(balance(c.id))}</td><td><button class="danger" onclick="del('customers','${c.id}')">हटाएँ</button></td></tr>`).join('')||'<tr><td colspan="4" class="empty">ग्राहक नहीं हैं।</td></tr>';
+ let opts='<option value="">ग्राहक चुनें</option>'+db.customers.map(c=>`<option value="${c.id}">${esc(c.name)} (बकाया ${money(balance(c.id))})</option>`).join('');
+ document.getElementById('lCustomer').innerHTML=opts;document.getElementById('sCustomer').innerHTML=opts;
+ document.getElementById('ledgerRows').innerHTML=[...db.ledger].reverse().map(x=>`<tr><td>${x.date}</td><td>${esc(customerName(x.customerId))}</td><td>${x.type==='due'?'उधार':'जमा'}</td><td>${esc(x.note)}</td><td>${money(x.amount)}</td><td><button class="danger" onclick="del('ledger','${x.id}')">हटाएँ</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">कोई लेन-देन नहीं।</td></tr>';
+ document.getElementById('saleRows').innerHTML=[...db.sales].reverse().map(x=>`<tr><td>${x.date}</td><td>${esc(x.item)}</td><td>${x.qty||'—'}</td><td>${esc(x.method)}</td><td>${money(x.amount)}</td><td><button class="danger" onclick="del('sales','${x.id}')">हटाएँ</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">बिक्री रिकॉर्ड नहीं।</td></tr>';
+ let sq=(document.getElementById('stockSearch')?.value||'').toLowerCase();
+ document.getElementById('stockRows').innerHTML=db.products.filter(p=>(p.name+' '+p.code).toLowerCase().includes(sq)).map(p=>`<tr><td>${esc(p.name)}<div class="muted">${esc(p.code)}</div></td><td>${p.qty} ${esc(p.unit)}</td><td>${money(p.cost)}</td><td>${money(p.price)}</td><td>${money(p.qty*p.cost)}</td><td><button class="secondary" onclick="adjustStock('${p.id}')">मात्रा बदलें</button> <button class="danger" onclick="del('products','${p.id}')">हटाएँ</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">स्टॉक खाली है।</td></tr>';
+ document.getElementById('shopName').value=db.settings.name||'';document.getElementById('shopPhone').value=db.settings.phone||'';document.getElementById('shopAddress').value=db.settings.address||'';
+}
+function del(type,uid){if(!confirm('क्या आप यह रिकॉर्ड हटाना चाहते हैं?'))return;db[type]=db[type].filter(x=>x.id!==uid);save()}
+function adjustStock(uid){let p=db.products.find(x=>x.id===uid);let n=prompt('नई कुल मात्रा दर्ज करें:',p.qty);if(n===null)return;if(!Number.isFinite(Number(n))||Number(n)<0){alert('सही मात्रा दर्ज करें');return}p.qty=Number(n);save()}
+document.getElementById('customerForm').onsubmit=e=>{e.preventDefault();db.customers.push({id:id(),name:cName.value.trim(),phone:cPhone.value.trim(),address:cAddress.value.trim(),opening:Number(cOpening.value)||0});e.target.reset();cOpening.value=0;save();alert('ग्राहक सेव हो गया')};
+document.getElementById('ledgerForm').onsubmit=e=>{e.preventDefault();if(!lCustomer.value){alert('ग्राहक चुनें');return}db.ledger.push({id:id(),customerId:lCustomer.value,type:lType.value,amount:Number(lAmount.value),date:lDate.value,note:lNote.value.trim()});e.target.reset();lDate.value=today();save();alert('लेन-देन सेव हो गया')};
+document.getElementById('saleForm').onsubmit=e=>{e.preventDefault();let rec={id:id(),date:sDate.value,item:sItem.value.trim(),qty:sQty.value,amount:Number(sAmount.value),method:sMethod.value,customerId:sCustomer.value};db.sales.push(rec);if(rec.method==='उधार'&&rec.customerId)db.ledger.push({id:id(),customerId:rec.customerId,type:'due',amount:rec.amount,date:rec.date,note:'बिक्री: '+rec.item});e.target.reset();sDate.value=today();save();alert('बिक्री सेव हो गई')};
+document.getElementById('stockForm').onsubmit=e=>{e.preventDefault();db.products.push({id:id(),name:pName.value.trim(),code:pCode.value.trim(),qty:Number(pQty.value),unit:pUnit.value,cost:Number(pCost.value)||0,price:Number(pPrice.value)||0,min:Number(pMin.value)||0});e.target.reset();pCost.value=pPrice.value=0;pMin.value=5;save();alert('सामान स्टॉक में जोड़ दिया गया')};
+document.getElementById('settingsForm').onsubmit=e=>{e.preventDefault();db.settings={name:shopName.value,phone:shopPhone.value,address:shopAddress.value};save();alert('दुकान की जानकारी सेव हो गई')};
+document.getElementById('customerSearch').oninput=render;document.getElementById('stockSearch').oninput=render;
+function rangeData(){let f=rFrom.value||'0000-00-00',t=rTo.value||'9999-99-99';return {f,t,sales:db.sales.filter(x=>x.date>=f&&x.date<=t),ledger:db.ledger.filter(x=>x.date>=f&&x.date<=t)}}
+function buildReport(){let d=rangeData(),sum=d.sales.reduce((a,x)=>a+Number(x.amount),0);let rows=d.sales.map(x=>`<tr><td>${x.date}</td><td>${esc(x.item)}</td><td>${esc(x.method)}</td><td class="right">${money(x.amount)}</td></tr>`).join('');let lr=d.ledger.map(x=>`<tr><td>${x.date}</td><td>${esc(customerName(x.customerId))}</td><td>${x.type==='due'?'उधार':'जमा'}</td><td>${esc(x.note)}</td><td class="right">${money(x.amount)}</td></tr>`).join('');document.getElementById('reportOutput').innerHTML=`<h2>${esc(db.settings.name||'दुकान')} — रिपोर्ट</h2><p class="muted">अवधि: ${d.f} से ${d.t}</p><h3>बिक्री रिपोर्ट · कुल ${money(sum)}</h3><div class="table-wrap"><table><tr><th>तारीख</th><th>विवरण</th><th>भुगतान</th><th>रकम</th></tr>${rows||'<tr><td colspan="4">कोई बिक्री नहीं</td></tr>'}</table></div><h3 style="margin-top:18px">उधार-जमा रिपोर्ट</h3><div class="table-wrap"><table><tr><th>तारीख</th><th>ग्राहक</th><th>प्रकार</th><th>विवरण</th><th>रकम</th></tr>${lr||'<tr><td colspan="5">कोई लेन-देन नहीं</td></tr>'}</table></div><h3 style="margin-top:18px">ग्राहक बकाया</h3><div class="table-wrap"><table><tr><th>ग्राहक</th><th>मोबाइल</th><th>बकाया</th></tr>${db.customers.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.phone)}</td><td>${money(balance(c.id))}</td></tr>`).join('')||'<tr><td colspan="3">कोई ग्राहक नहीं</td></tr>'}</table></div>`}
+document.getElementById('makeReport').onclick=buildReport;document.getElementById('printReport').onclick=()=>{buildReport();window.print()};
+function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
+document.getElementById('exportExcel').onclick=()=>{let d=rangeData(),lines=[['रिपोर्ट प्रकार','तारीख','नाम/विवरण','प्रकार/भुगतान','रकम']];d.sales.forEach(x=>lines.push(['बिक्री',x.date,x.item,x.method,x.amount]));d.ledger.forEach(x=>lines.push(['उधार-जमा',x.date,customerName(x.customerId),x.type==='due'?'उधार':'जमा',x.amount]));db.customers.forEach(c=>lines.push(['ग्राहक बकाया','',c.name,c.phone,balance(c.id)]));let csv='\ufeff'+lines.map(r=>r.map(csvCell).join(',')).join('\r\n');download(new Blob([csv],{type:'text/csv;charset=utf-8'}),'Digital-World-Report-'+today()+'.csv')};
+function download(blob,name){let a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+document.getElementById('backupBtn').onclick=()=>download(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),'DW-Shop-Backup-'+today()+'.json');
+document.getElementById('restoreFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x.customers||!x.ledger||!x.sales||!x.products)throw Error();if(confirm('मौजूदा डेटा की जगह बैकअप डेटा लोड होगा। जारी रखें?')){db=x;save();alert('बैकअप सफलतापूर्वक लोड हो गया')}}catch(err){alert('यह सही बैकअप फाइल नहीं है')}e.target.value=''};
+document.getElementById('clearAll').onclick=()=>{if(confirm('सभी ग्राहक, बिक्री, उधार और स्टॉक हमेशा के लिए मिट जाएंगे। पहले बैकअप लें। क्या पक्का?')){db=blank();save();alert('डेटा मिटा दिया गया')}};
+setToday();tabs();render();buildReport();
+</script>
+</body>
+</html>
